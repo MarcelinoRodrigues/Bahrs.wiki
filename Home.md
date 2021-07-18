@@ -1,3 +1,4 @@
+```csharp
 Welcome to the Bahrs wiki!
 Usando o padrão default!
 
@@ -7,3 +8,4 @@ GO
 
 ALTER TABLE [dbo].[Vacancy] ADD  DEFAULT ((0)) FOR [Status]
 GO
+```
