@@ -1,4 +1,4 @@
-```csharp
+```sql
 Welcome to the Bahrs wiki!
 Usando o padrão default!
 
