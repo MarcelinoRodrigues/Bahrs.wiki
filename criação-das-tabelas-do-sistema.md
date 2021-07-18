@@ -1,4 +1,6 @@
-```csharp
+Esses são os scripts para a criação de **todas as tabelas do sistema e seus relacionamentos**..
+
+```sql
 GO
 
 /****** Object:  Table [dbo].[Vehicle]    Script Date: 25/05/2021 20:59:01 ******/
