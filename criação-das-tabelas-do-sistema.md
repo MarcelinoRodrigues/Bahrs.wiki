@@ -1,30 +1,6 @@
 Esses são os scripts para a criação de **todas as tabelas do sistema e seus relacionamentos**..
 
 ```sql
-GO
-
-/****** Object:  Table [dbo].[Vehicle]    Script Date: 25/05/2021 20:59:01 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-CREATE TABLE [dbo].[Vehicle](
-	[Id] [int] IDENTITY(1,1) NOT NULL,
-	[Nome] [varchar](50) NOT NULL,
-	[Placa] [varchar](50) NOT NULL,
-	[Status] [int] NOT NULL,
- CONSTRAINT [PK_Vehicle] PRIMARY KEY CLUSTERED 
-(
-	[Id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-ALTER TABLE [dbo].[Vehicle] ADD  DEFAULT ((0)) FOR [Status]
-GO
-
 
 GO
 
@@ -91,9 +67,10 @@ GO
 
 
 
+USE [SystemMRN]
 GO
 
-/****** Object:  Table [dbo].[Parking]    Script Date: 19/06/2021 11:12:44 ******/
+/****** Object:  Table [dbo].[Parking]    Script Date: 29/07/2021 19:53:21 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -105,7 +82,7 @@ CREATE TABLE [dbo].[Parking](
 	[Entrada] [datetime] NOT NULL,
 	[Vencimento] [datetime] NULL,
 	[Valor] [decimal](18, 0) NOT NULL,
-	[VeiculoId] [int] NOT NULL,
+	[Placa] [varchar](50) NOT NULL,
 	[FuncionarioId] [int] NOT NULL,
 	[VagaId] [int] NOT NULL,
  CONSTRAINT [PK_Parking] PRIMARY KEY CLUSTERED 
@@ -115,10 +92,6 @@ CREATE TABLE [dbo].[Parking](
  CONSTRAINT [AK_vaga] UNIQUE NONCLUSTERED 
 (
 	[VagaId] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
- CONSTRAINT [AK_veiculo] UNIQUE NONCLUSTERED 
-(
-	[VeiculoId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
@@ -130,11 +103,4 @@ GO
 ALTER TABLE [dbo].[Parking] CHECK CONSTRAINT [FK_parking]
 GO
 
-ALTER TABLE [dbo].[Parking]  WITH CHECK ADD  CONSTRAINT [FK_parking_veiculo] FOREIGN KEY([VeiculoId])
-REFERENCES [dbo].[Vehicle] ([Id])
-GO
 
-ALTER TABLE [dbo].[Parking] CHECK CONSTRAINT [FK_parking_veiculo]
-GO
-
-```
