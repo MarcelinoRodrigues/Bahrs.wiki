@@ -2,6 +2,30 @@ Esses são os scripts para a criação de **todas as tabelas do sistema e seus r
 
 ```sql
 
+USE [SystemMRN]
+GO
+
+/****** Object:  Table [dbo].[Settings]    Script Date: 30/07/2021 20:44:46 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE TABLE [dbo].[Settings](
+	[Id] [int] IDENTITY(1,1) NOT NULL,
+	[Diaria] [int] NULL,
+	[Hora] [int] NULL,
+	[LimpezaCompleta] [int] NULL,
+	[LimpezaExterna] [int] NULL,
+	[LimpezaInterna] [int] NULL,
+ CONSTRAINT [PK_Settings] PRIMARY KEY CLUSTERED 
+(
+	[Id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
 GO
 
 /****** Object:  Table [dbo].[Vacancy]    Script Date: 25/05/2021 20:59:33 ******/
