@@ -5,7 +5,7 @@ Esses são os scripts para a criação de **todas as tabelas do sistema e seus r
 USE [SystemMRN]
 GO
 
-/****** Object:  Table [dbo].[Settings]    Script Date: 30/07/2021 20:44:46 ******/
+/****** Object:  Table [dbo].[Settings]    Script Date: 30/07/2021 21:55:18 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -14,11 +14,11 @@ GO
 
 CREATE TABLE [dbo].[Settings](
 	[Id] [int] IDENTITY(1,1) NOT NULL,
-	[Diaria] [int] NULL,
-	[Hora] [int] NULL,
-	[LimpezaCompleta] [int] NULL,
-	[LimpezaExterna] [int] NULL,
-	[LimpezaInterna] [int] NULL,
+	[Diaria] [decimal](18, 0) NULL,
+	[Hora] [decimal](18, 0) NULL,
+	[LimpezaCompleta] [decimal](18, 0) NULL,
+	[LimpezaExterna] [decimal](18, 0) NULL,
+	[LimpezaInterna] [decimal](18, 0) NULL,
  CONSTRAINT [PK_Settings] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
