@@ -89,12 +89,10 @@ CREATE TABLE [dbo].[Account](
 GO
 
 
-
-
 USE [SystemMRN]
 GO
 
-/****** Object:  Table [dbo].[Parking]    Script Date: 29/07/2021 19:53:21 ******/
+/****** Object:  Table [dbo].[Parking]    Script Date: 25/10/2021 10:29:11 ******/
 SET ANSI_NULLS ON
 GO
 
@@ -105,10 +103,11 @@ CREATE TABLE [dbo].[Parking](
 	[Id] [int] IDENTITY(1,1) NOT NULL,
 	[Entrada] [datetime] NOT NULL,
 	[Vencimento] [datetime] NULL,
-	[Valor] [decimal](18, 0) NOT NULL,
+	[Valor] [decimal](18, 0) NULL,
 	[Placa] [varchar](50) NOT NULL,
 	[FuncionarioId] [int] NOT NULL,
 	[VagaId] [int] NOT NULL,
+	[Limpeza] [int] NULL,
  CONSTRAINT [PK_Parking] PRIMARY KEY CLUSTERED 
 (
 	[Id] ASC
@@ -126,5 +125,7 @@ GO
 
 ALTER TABLE [dbo].[Parking] CHECK CONSTRAINT [FK_parking]
 GO
+
+
 
 
